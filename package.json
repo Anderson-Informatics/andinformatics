@@ -1,0 +1,40 @@
+{
+  "name": "anderson-informatics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1",
+    "generate": "nuxt generate && node scripts/postbuild.mjs",
+    "preview": "vite preview --outDir .output/public --host 127.0.0.1 --port 4173",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck && tsc -p tsconfig.functions.json",
+    "lint": "eslint .",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run generate && playwright test"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/libre-caslon-display": "5.3.0",
+    "@fontsource/manrope": "5.3.0",
+    "nuxt": "4.6.4",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@eslint/js": "9.39.4",
+    "@netlify/functions": "5.1.0",
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.10.1",
+    "eslint": "9.39.4",
+    "eslint-plugin-vue": "10.5.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "4.1.12",
+    "vue-tsc": "3.1.4"
+  }
+}
