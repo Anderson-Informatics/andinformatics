@@ -61,9 +61,6 @@ onMounted(() => {
           <p class="hero-note">A clearer path starts with a conversation.</p>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <span class="art-caption art-caption-top"
-            >A clearer path from complexity.</span
-          >
           <svg viewBox="0 0 460 520" fill="none">
             <defs>
               <pattern
@@ -75,29 +72,50 @@ onMounted(() => {
                 <circle cx="1" cy="1" r="1" fill="#c6ccc7" />
               </pattern>
             </defs>
-            <circle cx="232" cy="263" r="198" fill="#eeeee6" />
-            <circle cx="232" cy="263" r="198" fill="url(#dots)" />
+            <rect
+              class="notebook-paper"
+              x="4"
+              y="14"
+              width="452"
+              height="492"
+              rx="18"
+              fill="#eeeee6"
+            />
+            <rect
+              x="4"
+              y="14"
+              width="452"
+              height="492"
+              rx="18"
+              fill="url(#dots)"
+            />
+            <text
+              class="art-caption art-caption-top"
+              x="230"
+              y="65"
+              text-anchor="middle"
+            >
+              A clearer path from complexity.
+            </text>
             <g class="context-paths" stroke-width="1.5" stroke-linecap="round">
-              <path d="M118 135C165 135 151 241 204 241" stroke="#99ab98" />
-              <path d="M101 225C143 225 158 255 194 255" stroke="#b9a688" />
-              <path d="M134 304C174 304 153 271 194 271" stroke="#91a4b7" />
-              <path d="M108 395C177 395 150 285 204 285" stroke="#ad9eb1" />
+              <path d="M135 133C165 133 151 241 204 241" stroke="#99ab98" />
+              <path d="M118 226C153 226 158 255 194 255" stroke="#b9a688" />
+              <path d="M151 303C174 303 163 271 194 271" stroke="#91a4b7" />
+              <path d="M125 396C177 396 150 285 204 285" stroke="#ad9eb1" />
             </g>
             <g stroke="#527dc2" stroke-width="1.6" stroke-linecap="round">
-              <path d="M265 263H280Q292 263 292 251V190Q292 178 304 178H324" />
-              <path d="M265 263H324" />
-              <path d="M265 263H280Q292 263 292 275V336Q292 348 304 348H324" />
+              <path d="M265 263Q277 262 289 262" />
+              <path d="M289 262V181Q289 172 298 172H307" />
+              <path d="M289 262H307" />
+              <path d="M289 262V343Q289 352 298 352H307" />
             </g>
             <g
               class="context-note"
               transform="translate(0 -33) rotate(-7 74 173)"
             >
-              <rect
-                x="30"
-                y="146"
-                width="88"
-                height="54"
-                rx="4"
+              <path
+                class="note-outline"
+                d="M33 147C64 145 96 148 131 146Q135 146 135 151C134 166 136 182 134 196Q135 201 130 200C97 199 65 202 33 200Q28 200 29 195C30 179 28 165 30 151Q29 147 33 147Z"
                 fill="#f7f5ef"
                 stroke="#acb8a6"
               />
@@ -113,18 +131,15 @@ onMounted(() => {
                 stroke="#637b60"
                 stroke-width="1.2"
               />
-              <text x="65" y="175">People</text>
+              <text x="65" y="178">People</text>
             </g>
             <g
               class="context-note"
               transform="translate(0 -43) rotate(4 57 265)"
             >
-              <rect
-                x="13"
-                y="238"
-                width="88"
-                height="54"
-                rx="4"
+              <path
+                class="note-outline"
+                d="M17 239C48 237 80 240 114 238Q119 237 118 243C117 258 120 275 118 288Q118 293 113 292C79 291 47 294 17 291Q12 292 13 287C14 271 11 255 13 243Q12 239 17 239Z"
                 fill="#f7f5ef"
                 stroke="#c0b299"
               />
@@ -136,18 +151,15 @@ onMounted(() => {
                 stroke-width="1.2"
               />
               <circle cx="32" cy="265" r="2" fill="#9d855d" />
-              <text x="48" y="269">Priorities</text>
+              <text x="43" y="270">Priorities</text>
             </g>
             <g
               class="context-note"
               transform="translate(0 -49) rotate(-3 90 355)"
             >
-              <rect
-                x="46"
-                y="328"
-                width="88"
-                height="54"
-                rx="4"
+              <path
+                class="note-outline"
+                d="M50 329C80 327 113 330 147 328Q152 328 151 333C150 349 153 365 151 378Q152 383 147 382C115 381 80 384 50 382Q45 382 46 377C47 360 44 345 46 333Q45 329 50 329Z"
                 fill="#f7f5ef"
                 stroke="#a8b6c3"
               />
@@ -157,18 +169,15 @@ onMounted(() => {
                 stroke-width="1.2"
                 stroke-linecap="round"
               />
-              <text x="82" y="352">
+              <text x="82" y="350">
                 <tspan x="82">Existing</tspan>
-                <tspan x="82" dy="14">tools</tspan>
+                <tspan x="82" dy="20">tools</tspan>
               </text>
             </g>
             <g class="context-note" transform="rotate(3 64 393)">
-              <rect
-                x="20"
-                y="366"
-                width="88"
-                height="54"
-                rx="4"
+              <path
+                class="note-outline"
+                d="M24 367C54 365 88 368 121 366Q126 365 125 372C124 387 127 402 125 416Q125 421 120 420C87 419 55 422 24 419Q19 420 20 415C21 400 18 383 20 371Q19 367 24 367Z"
                 fill="#f7f5ef"
                 stroke="#b3a7b8"
               />
@@ -178,16 +187,16 @@ onMounted(() => {
                   d="M32 385V399C32 403 46 403 46 399V385M32 392C32 396 46 396 46 392"
                 />
               </g>
-              <text x="55" y="389">
+              <text x="55" y="388">
                 <tspan x="55">Data</tspan>
-                <tspan x="55" dy="14">sources</tspan>
+                <tspan x="55" dy="20">sources</tspan>
               </text>
             </g>
             <circle
               cx="229"
               cy="263"
               r="36"
-              fill="#f7f5ef"
+              fill="none"
               stroke="#527dc2"
               stroke-width="1.6"
             />
@@ -198,35 +207,38 @@ onMounted(() => {
             <text class="art-stage" x="229" y="319" text-anchor="middle">
               Listen &amp;
             </text>
-            <text class="art-stage" x="229" y="335" text-anchor="middle">
+            <text class="art-stage" x="229" y="341" text-anchor="middle">
               connect
             </text>
             <g class="solution-note">
               <rect
-                x="324"
-                y="151"
-                width="121"
+                class="note-outline"
+                x="307"
+                y="145"
+                width="126"
                 height="54"
                 rx="4"
-                fill="#f7f5ef"
+                fill="none"
                 stroke="#91a9c9"
               />
               <rect
-                x="324"
-                y="236"
-                width="121"
+                class="note-outline"
+                x="307"
+                y="235"
+                width="126"
                 height="54"
                 rx="4"
-                fill="#f7f5ef"
+                fill="none"
                 stroke="#91a9c9"
               />
               <rect
-                x="324"
-                y="321"
-                width="121"
+                class="note-outline"
+                x="307"
+                y="325"
+                width="126"
                 height="54"
                 rx="4"
-                fill="#f7f5ef"
+                fill="none"
                 stroke="#91a9c9"
               />
               <g
@@ -236,30 +248,36 @@ onMounted(() => {
                 stroke-linejoin="round"
               >
                 <path
-                  d="M337 172H343V178H337ZM346 178H352V184H346ZM343 175H349V178"
+                  d="M320 166H326V172H320ZM329 172H335V178H329ZM326 169H332V172"
                 />
-                <path d="M337 269V257M343 269V261M349 269V254M335 272H353" />
-                <rect x="336" y="340" width="18" height="15" rx="2" />
-                <path d="M336 345H354M341 349H349" />
+                <path d="M320 268V256M326 268V260M332 268V253M318 271H336" />
+                <rect x="319" y="344" width="18" height="15" rx="2" />
+                <path d="M319 349H337M324 353H332" />
               </g>
-              <text x="364" y="175">
-                <tspan x="364">Connected</tspan>
-                <tspan x="364" dy="14">data</tspan>
+              <text x="343" y="167">
+                <tspan x="343">Connected</tspan>
+                <tspan x="343" dy="20">data</tspan>
               </text>
-              <text x="364" y="260">
-                <tspan x="364">Clearer</tspan>
-                <tspan x="364" dy="14">decisions</tspan>
+              <text x="343" y="257">
+                <tspan x="343">Clearer</tspan>
+                <tspan x="343" dy="20">decisions</tspan>
               </text>
-              <text x="364" y="345">
-                <tspan x="364">Useful</tspan>
-                <tspan x="364" dy="14">tools</tspan>
+              <text x="343" y="347">
+                <tspan x="343">Useful</tspan>
+                <tspan x="343" dy="20">tools</tspan>
               </text>
             </g>
-            <circle cx="292" cy="263" r="3.5" fill="#527dc2" />
+            <circle cx="289" cy="262" r="3.5" fill="#527dc2" />
+            <text
+              class="art-caption art-caption-bottom"
+              x="230"
+              y="456"
+              text-anchor="middle"
+            >
+              <tspan x="230">Understand the whole.</tspan>
+              <tspan x="230" dy="23">Connect what matters.</tspan>
+            </text>
           </svg>
-          <span class="art-caption art-caption-bottom"
-            >Understand the whole. Connect what matters.</span
-          >
         </div>
       </section>
 

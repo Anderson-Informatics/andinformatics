@@ -25,7 +25,7 @@ async function inspect(directory) {
 }
 await inspect(root);
 const licenses = await Promise.all(
-  ["dm-sans", "libre-caslon-display", "manrope"].map((name) =>
+  ["dm-sans", "libre-caslon-display", "manrope", "caveat"].map((name) =>
     readFile(`node_modules/@fontsource/${name}/LICENSE`, "utf8"),
   ),
 );

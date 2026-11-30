@@ -17,6 +17,7 @@
     "test:e2e": "npm run generate && playwright test"
   },
   "dependencies": {
+    "@fontsource/caveat": "5.3.0",
     "@fontsource/dm-sans": "5.3.0",
     "@fontsource/libre-caslon-display": "5.3.0",
     "@fontsource/manrope": "5.3.0",

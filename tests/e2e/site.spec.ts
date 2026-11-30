@@ -67,6 +67,115 @@ test("page is accessible, responsive, and opens from every CTA", async ({
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test("hero typography stays balanced and notebook labels fit at desktop and mobile sizes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Get in touch" }).first(),
+  ).toBeEnabled();
+  await expect(page.locator(".context-note > path.note-outline")).toHaveCount(
+    4,
+  );
+  await expect(page.locator(".solution-note > rect.note-outline")).toHaveCount(
+    3,
+  );
+  const grid = await page.locator(".hero-art svg").evaluate((el) => {
+    const pattern = el.querySelector("#dots")!;
+    const dot = pattern.querySelector("circle")!;
+    return {
+      step: Number(pattern.getAttribute("height")),
+      x: Number(dot.getAttribute("cx")),
+      y: Number(dot.getAttribute("cy")),
+      cards: [...el.querySelectorAll(".solution-note > rect.note-outline")].map(
+        (card) => ({
+          x: Number(card.getAttribute("x")),
+          y: Number(card.getAttribute("y")),
+          width: Number(card.getAttribute("width")),
+          height: Number(card.getAttribute("height")),
+        }),
+      ),
+    };
+  });
+  for (const [index, card] of grid.cards.entries()) {
+    expect((card.x - grid.x) % grid.step).toBe(0);
+    expect((card.y - grid.y) % grid.step).toBe(0);
+    expect(card.width).toBe(7 * grid.step);
+    expect(card.height).toBe(3 * grid.step);
+    if (index)
+      expect(card.y - grid.cards[index - 1]!.y - card.height).toBe(
+        2 * grid.step,
+      );
+  }
+  for (const outline of await page.locator(".hero-art .note-outline").all()) {
+    await expect(outline).toHaveCSS("fill", "none");
+  }
+  for (const width of [1920, 1280, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 1080 });
+    await page.evaluate(() => document.fonts.ready);
+    if (width === 1920) {
+      expect(
+        await page
+          .locator("h1")
+          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+      ).toBeLessThanOrEqual(68);
+    }
+    if (width <= 390) {
+      const heading = await page.locator("h1").evaluate((el) => ({
+        height: el.getBoundingClientRect().height,
+        size: parseFloat(getComputedStyle(el).fontSize),
+      }));
+      expect(heading.height).toBeLessThan(heading.size * 3.5);
+    }
+    const captions = page.locator(".art-caption");
+    await expect(captions).toHaveCount(2);
+    for (const caption of await captions.all()) {
+      expect(
+        await caption.evaluate((el) => getComputedStyle(el).fontFamily),
+      ).toContain("DM Sans");
+      expect(
+        await caption.evaluate((el) =>
+          parseFloat(getComputedStyle(el).fontSize),
+        ),
+      ).toBeGreaterThanOrEqual(17);
+    }
+    const labelsFit = await page.locator(".hero-art svg").evaluate((el) => {
+      const paper = el
+        .querySelector<SVGGraphicsElement>(".notebook-paper")!
+        .getBBox();
+      const inside = (text: DOMRect, box: DOMRect) =>
+        text.x >= box.x &&
+        text.y >= box.y &&
+        text.x + text.width <= box.x + box.width &&
+        text.y + text.height <= box.y + box.height;
+      return [
+        ...el.querySelectorAll<SVGGraphicsElement>(
+          ".context-note text, .solution-note text, .art-caption",
+        ),
+      ].every((label) => {
+        const text = label.getBBox();
+        if (label.classList.contains("art-caption")) return inside(text, paper);
+        const boxes = [
+          ...label
+            .closest(".context-note, .solution-note")!
+            .querySelectorAll<SVGGraphicsElement>(".note-outline"),
+        ];
+        return (
+          getComputedStyle(label).fontFamily.includes("Caveat") &&
+          parseFloat(getComputedStyle(label).fontSize) >= 22 &&
+          boxes.some((rect) => inside(text, rect.getBBox()))
+        );
+      });
+    });
+    expect(labelsFit).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
 test("contact traps keyboard focus, supports Escape, preserves text and reduced motion", async ({
   page,
 }) => {
